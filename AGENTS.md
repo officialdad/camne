@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 `camne` — plain Malay in, shell command out, fully local, zero setup.
 
@@ -77,16 +77,18 @@ Rules that came out of it:
 It is a seatbelt, not a sandbox. The real protection is that the default path
 never executes. Keep it that way.
 
-Port `tests/test_safety.py` before the implementation — those tests are the audit.
+`internal/safety/safety_test.go` is the port of whatisit's `tests/test_safety.py`.
+Those tests are the audit: do not weaken them, and write the test before the
+implementation.
 
 ## Model work — measure or it did not happen
 
 No model change merges without numbers. Not examples, numbers.
 
 - Accuracy: [InterCode-ALFA](https://github.com/westenfelder/InterCode-ALFA),
-  **unmodified scorer**, 300 tasks, colloquial-BM prompts plus the English
-  control set.
-- Fixed and always stated: temperature 0, `max_tokens=64`, threshold 0.75.
+  **unmodified scorer**, 300 tasks per set: colloquial BM, rojak, and the
+  English control set.
+- Fixed and always stated: temperature 0, `n_predict` 64, threshold 0.75.
 - Significance: paired exact McNemar vs the untuned base, with 95% CI. Report
   when 300 tasks cannot resolve a difference — that is a result too.
 - Performance on the target box: tok/s, warm latency, cold start, RSS, disk
@@ -103,10 +105,11 @@ No model change merges without numbers. Not examples, numbers.
 - Commands are **never** translated. Byte-identical to source. This is what
   keeps the scorer usable.
 - Four registers per pair: formal BM, colloquial, rojak, English.
-- Technical nouns stay English — *file*, *folder*, *delete*, *download*,
-  *server*. A translation API will "correct" these and poison the set. Stoplist
-  them back.
-- Hand-read 200 rows before training on 125k. Reads like a government circular
+- Force technical nouns to English in **rojak** only — *file*, *folder*,
+  *delete*, *download*, *server*. A translation API will "correct" these;
+  `dataset/stoplist.py` puts them back. Never force them in formal or
+  colloquial: that erased `fail` and `direktori` from the training pool.
+- Hand-read 200 rows before training. Reads like a government circular
   → the pipeline is broken.
 
 ## User-facing text
@@ -125,5 +128,5 @@ inside them (the demo queries, real CLI input) stays verbatim.
 
 ## Commits
 
-Conventional commits, written normally (not in the terse style used in chat):
+Conventional commits:
 `feat:`, `fix:`, `docs:`, `test:`, `chore:`. Subject in English, imperative.
