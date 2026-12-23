@@ -1,7 +1,7 @@
 # .claude/
 
 Checked-in Claude Code config for this repo. Any Claude session started here picks
-it up automatically. It enforces the rules in [`CLAUDE.md`](../CLAUDE.md)
+it up automatically. It enforces the rules in [`AGENTS.md`](../AGENTS.md)
 mechanically — it does not replace them.
 
 ## Hooks
@@ -38,7 +38,7 @@ Deliberately **not** allowlisted, so they still prompt:
   code execution wearing a familiar name.
 - Anything destructive: `rm`, `git push`, `git reset --hard`.
 
-Cross-compile lines from `CLAUDE.md` (`CGO_ENABLED=0 GOOS=… go build …`) still
+Cross-compile lines from `AGENTS.md` (`CGO_ENABLED=0 GOOS=… go build …`) still
 prompt: a leading env assignment defeats prefix matching. That is fine, they are rare.
 
 ## Personal settings
